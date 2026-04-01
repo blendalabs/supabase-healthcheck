@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/health.ts": {
+      "maxDuration": 10
+    }
+  }
+}
