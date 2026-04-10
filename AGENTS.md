@@ -23,4 +23,4 @@
 - Use native `fetch` only — do not import `@supabase/supabase-js`.
 - Secrets live in Vercel environment variables, never in committed files.
 - HTTP 200 = healthy, HTTP 503 = unhealthy. Never return 200 with `status: "error"`.
-- Do not use `SERVICE_ROLE_KEY` — the anon key is sufficient for the schema ping.
+- Do not use `SERVICE_ROLE_KEY` — the anon key in the `apikey` header is sufficient for `/auth/v1/health` (the `/rest/v1/` root requires service_role).

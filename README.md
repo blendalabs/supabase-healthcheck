@@ -4,7 +4,9 @@ A minimal Vercel serverless function that checks Supabase availability and retur
 
 ## How it works
 
-`GET /api/health` pings the Supabase PostgREST root endpoint (`/rest/v1/`) and returns:
+http://localhost:3000/api/health
+
+`GET /api/health` pings Supabase Auth’s health endpoint (`/auth/v1/health` with your anon `apikey`) and returns:
 
 - **HTTP 200** + `{ status: "ok", ... }` when Supabase is reachable
 - **HTTP 503** + `{ status: "error", ... }` when it is not

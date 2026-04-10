@@ -31,14 +31,15 @@ export default async function handler(
     res.status(503).json(body)
     return
   }
-  const target = `${new URL(supabaseUrl).origin}/rest/v1/`
+  // /rest/v1/ root requires service_role; anon works for GoTrue health (still proves project API is up).
+  const target = `${new URL(supabaseUrl).origin}/auth/v1/health`
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), timeoutMs)
   const startTime = Date.now()
   try {
     const response = await fetch(target, {
       method: 'GET',
-      headers: { Authorization: `Bearer ${supabaseAnonKey}`, apikey: supabaseAnonKey },
+      headers: { apikey: supabaseAnonKey },
       signal: controller.signal,
     })
     const latency_ms = Date.now() - startTime
